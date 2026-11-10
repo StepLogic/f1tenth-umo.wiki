@@ -152,7 +152,7 @@ Now you have to add the LiDAR's IP to the f1-tenth config stack
 
 Next change `ip_address` to the `192.168.0.10` 
 
-## 9. Connecting Joysticks
+## 9. Connecting Joystick
  After ssh into your car. Restart the Bluetooth service with
 
 ```
