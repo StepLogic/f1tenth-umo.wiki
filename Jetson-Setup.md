@@ -225,7 +225,19 @@ You should see something like this
 ```
 
 
-### Required edit: joystick default mapping
+
+### Test it
+
+With the car on a stand, run:
+
+```bash
+ros2 launch f1tenth_stack bringup_launch.py
+```
+
+Hold **LB** and move the sticks. The wheels should respond.
+
+
+### Required Only if you are planning to run robot without joystick
 
 In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapping publishes zero speed to `teleop` whenever a joystick is connected. That blocks every autonomous command.
 
@@ -239,13 +251,3 @@ In `src/f1tenth_system/f1tenth_stack/config/joy_teleop.yaml`, the `default` mapp
    ```
 
 Holding **LB** (button 4) still gives manual control and works as the e-stop.
-
-### Test it
-
-With the car on a stand, run:
-
-```bash
-ros2 launch f1tenth_stack bringup_launch.py
-```
-
-Hold **LB** and move the sticks. The wheels should respond.
