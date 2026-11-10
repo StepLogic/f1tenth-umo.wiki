@@ -152,6 +152,78 @@ Now you have to add the LiDAR's IP to the f1-tenth config stack
 
 Next change `ip_address` to the `192.168.0.10` 
 
+## 9. Connecting Joysticks
+ After ssh into your car. Restart the Bluetooth service with
+
+```
+sudo systemctl restart bluetooth
+```
+
+Next power on the Bluetooth and make it pairable
+**Note** Some of these commands will fail if the bluetooth is already ready
+
+```
+bluetoothctl power on
+```
+
+Next run 
+```
+bluetoothctl agent on
+```
+
+Then run 
+
+```
+bluetoothctl default-agent
+```
+And lastly 
+```
+bluetoothctl pairable on
+```
+
+Use this command to search for the controller. 
+Press the PlayStation button and the Share button simultaneously until the light bar starts double flashing
+
+```
+bluetoothctl --timeout 30 scan on | grep -iE "wireless|controller|dual"
+```
+You should see something like this 
+
+```
+[CHG] Controller F8:3D:C6:AD:A4:D6 Discovering: yes
+[NEW] Device 50:EE:32:2E:9D:50 Wireless Controller
+```
+Copy the MAC address right before Wireless Controller, e.g  50:EE:32:2E:9D:50
+
+```
+bluetoothctl pair MAC_ADDRESS
+```
+
+Trust the address so the controller autoconnects
+
+```
+bluetoothctl trust MAC_ADDRESS
+```
+
+Make sure the double flashing has stopped, and press the PlayStation button, then run
+
+```
+bluetoothctl connect MAC_ADDRESS
+```
+** Note: ** If the command fails, check if the light bar is on. If it is, the controller has connected
+
+
+Finally, double-check if the controller has connected
+```
+ls /dev/input/js*      
+```
+
+You should see something like this
+
+```
+/dev/input/js0
+```
+
 
 ### Required edit: joystick default mapping
 
