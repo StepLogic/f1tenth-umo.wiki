@@ -224,6 +224,14 @@ You should see something like this
 /dev/input/js0
 ```
 
+Next run this command to enable the controller to autoconnect at start up
+
+```
+sudo sed -i 's/#AutoEnable=false/AutoEnable=true/' /etc/bluetooth/main.conf
+sudo systemctl restart bluetooth
+```
+
+
 
 
 ### Test it
