@@ -41,6 +41,7 @@ Paste in this line (use **Ctrl+Shift+V** in a Linux terminal, or **Cmd+V** in a 
 KERNEL=="ttyACM[0-9]*", ACTION=="add", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", MODE="0666", GROUP="dialout", SYMLINK+="sensors/vesc"
 ```
 
+
 Save and exit: **Ctrl+O**, **Enter**, then **Ctrl+X**.
 
 Reload the rules so they take effect:
@@ -231,7 +232,11 @@ sudo sed -i 's/#AutoEnable=false/AutoEnable=true/' /etc/bluetooth/main.conf
 sudo systemctl restart bluetooth
 ```
 
+Lastly add permissions for the user
 
+```
+sudo usermod -aG input $USER
+```
 
 
 ### Test it
